@@ -25,6 +25,20 @@ export default function(hljs) {
     ]
   };
 
+  // https://docs.scala-lang.org/scala3/reference/syntax.html
+  // Digits may be separated by underscores, integers take an L suffix and
+  // floating point numbers an F or D suffix
+  const DIGITS = '[0-9](?:[0-9_]*[0-9])?';
+  const EXPONENT = `[eE][+-]?${DIGITS}`;
+  const NUMBER = {
+    scope: 'number',
+    relevance: 0,
+    variants: [
+      { match: /\b0[xX][0-9a-fA-F](?:[0-9a-fA-F_]*[0-9a-fA-F])?[lL]?\b/ },
+      { match: new RegExp(`(?:\\b${DIGITS}(?:\\.${DIGITS})?|\\B\\.${DIGITS})(?:${EXPONENT})?[fFdDlL]?\\b`) }
+    ]
+  };
+
   const STRING = {
     className: 'string',
     variants: [
@@ -201,7 +215,7 @@ export default function(hljs) {
       TYPE,
       METHOD,
       CLASS,
-      hljs.C_NUMBER_MODE,
+      NUMBER,
       EXTENSION,
       END,
       ...INLINE_MODES,
